@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Outrun Lane</title>
+<style>
+  :root{
+    --asphalt:#1b1d24;
+    --asphalt-dark:#121319;
+    --line:#f4c542;
+    --neon-pink:#ff2e6e;
+    --neon-cyan:#36e6e0;
+    --cream:#f4ead2;
+    --danger:#ff4d4d;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    height:100%;
+    background:var(--asphalt-dark);
+    font-family:'Courier New', monospace;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  #wrap{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  h1{
+    color:var(--cream);
+    font-size:28px;
+    letter-spacing:6px;
+    margin:0;
+    text-transform:uppercase;
+    text-shadow:0 0 8px var(--neon-pink), 0 0 18px rgba(255,46,110,0.4);
+  }
+  h1 span{color:var(--neon-cyan);text-shadow:0 0 8px var(--neon-cyan);}
+  #stage{
+    position:relative;
+    border:3px solid var(--line);
+    border-radius:6px;
+    box-shadow:0 0 0 6px var(--asphalt), 0 0 40px rgba(244,197,66,0.15);
+  }
+  canvas{
+    display:block;
+    background:var(--asphalt);
+  }
+  #hud{
+    position:absolute;
+    top:14px;
+    left:14px;
+    right:14px;
+    display:flex;
+    justify-content:space-between;
+    color:var(--cream);
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    pointer-events:none;
+    text-shadow:0 0 6px rgba(0,0,0,0.8);
+  }
+  #hud .stat{
+    background:rgba(18,19,25,0.55);
+    padding:6px 12px;
+    border:1px solid rgba(244,197,66,0.4);
+    border-radius:4px;
+  }
+  #hud .stat b{color:var(--neon-cyan);}
+  #overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(18,19,25,0.88);
+    color:var(--cream);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:14px;
+    padding:20px;
+  }
+  #overlay h2{
+    margin:0;
+    font-size:26px;
+    color:var(--neon-pink);
+    text-shadow:0 0 10px var(--neon-pink);
+    letter-spacing:3px;
+  }
+  #overlay p{margin:0;font-size:13px;line-height:1.7;max-width:340px;color:#cfc6ac;}
+  #overlay .key{
+    color:var(--asphalt-dark);
+    background:var(--line);
+    padding:1px 6px;
+    border-radius:3px;
+    font-weight:bold;
+  }
+  button{
+    font-family:inherit;
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:10px 22px;
+    background:var(--neon-cyan);
+    color:var(--asphalt-dark);
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 0 16px rgba(54,230,224,0.5);
+  }
+  button:hover{filter:brightness(1.1);}
+  #hint{
+    color:#7b7e8c;
+    font-size:11px;
+    letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>OUTRUN <span>LANE</span></h1>
+  <div id="stage">
+    <canvas id="game" width="420" height="620"></canvas>
+    <div id="hud">
+      <div class="stat">SCORE <b id="score">0</b></div>
+      <div class="stat">SPEED <b id="speedo">0</b></div>
+      <div class="stat">BEST <b id="best">0</b></div>
+    </div>
+    <div id="overlay">
+      <h2>OUTRUN LANE</h2>
+      <p>Dodge traffic, grab fuel cans, survive the highway. Use <span class="key">&larr;</span> <span class="key">&rarr;</span> or <span class="key">A</span> <span class="key">D</span> to steer. Hold <span class="key">&uarr;</span> / <span class="key">W</span> to boost.</p>
+      <button id="startBtn">Start Engine</button>
+    </div>
+  </div>
+  <div id="hint">Tip: tap the same start button to restart after a crash.</div>
+</div>
+
+<script>
+(function(){
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  const ROAD_W = 300;
+  const ROAD_X = (W - ROAD_W) / 2;
+  const LANES = 3;
+  const LANE_W = ROAD_W / LANES;
+
+  const scoreEl = document.getElementById('score');
+  const speedoEl = document.getElementById('speedo');
+  const bestEl = document.getElementById('best');
+  const overlay = document.getElementById('overlay');
+  const startBtn = document.getElementById('startBtn');
+
+  let best = Number(localStorage.getItem('outrunBest') || 0);
+  bestEl.textContent = best;
+
+  function laneX(lane){ return ROAD_X + lane*LANE_W + LANE_W/2; }
+
+  let keys = {};
+  window.addEventListener('keydown', e=>{
+    keys[e.key.toLowerCase()] = true;
+    if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase())) e.preventDefault();
+  });
+  window.addEventListener('keyup', e=>{ keys[e.key.toLowerCase()] = false; });
+
+  let player, obstacles, pickups, particles, dashOffset, score, speed, baseSpeed, running, spawnTimer, pickupTimer, shake;
+
+  function reset(){
+    player = { x: laneX(1), y: H-110, w: 38, h: 60, vx:0 };
+    obstacles = [];
+    pickups = [];
+    particles = [];
+    dashOffset = 0;
+    score = 0;
+    baseSpeed = 4.2;
+    speed = baseSpeed;
+    spawnTimer = 0;
+    pickupTimer = 60;
+    shake = 0;
+    running = true;
+  }
+
+  function carColor(seed){
+    const palette = ['#ff7043','#42a5f5','#ab47bc','#66bb6a','#ffca28','#ec407a'];
+    return palette[seed % palette.length];
+  }
+
+  function spawnObstacle(){
+    const lane = Math.floor(Math.random()*LANES);
+    // avoid stacking directly on top of an existing obstacle in same lane near top
+    obstacles.push({
+      lane,
+      x: laneX(lane),
+      y: -80,
+      w: 36,
+      h: 58,
+      color: carColor(Math.floor(Math.random()*6)),
+      speedMod: 0.5 + Math.random()*0.6
+    });
+  }
+
+  function spawnPickup(){
+    const lane = Math.floor(Math.random()*LANES);
+    pickups.push({ lane, x: laneX(lane), y:-40, r:12, spin:0 });
+  }
+
+  function rectsOverlap(a,b){
+    return Math.abs(a.x-b.x) < (a.w+b.w)/2*0.78 && Math.abs(a.y-b.y) < (a.h+b.h)/2*0.78;
+  }
+
+  function update(){
+    if(!running) return;
+
+    // steering
+    const targetVx = (keys['arrowleft']||keys['a']) ? -5.2 : (keys['arrowright']||keys['d']) ? 5.2 : 0;
+    player.vx += (targetVx - player.vx) * 0.25;
+    player.x += player.vx;
+    const minX = ROAD_X + player.w/2 + 4;
+    const maxX = ROAD_X + ROAD_W - player.w/2 - 4;
+    if(player.x < minX){ player.x = minX; player.vx = 0; }
+    if(player.x > maxX){ player.x = maxX; player.vx = 0; }
+
+    const boosting = keys['arrowup']||keys['w'];
+    const targetSpeed = baseSpeed + (boosting?3.2:0);
+    speed += (targetSpeed - speed)*0.06;
+    baseSpeed += 0.0022; // gradual difficulty ramp
+
+    score += speed*0.06;
+
+    dashOffset = (dashOffset + speed*1.4) % 48;
+
+    // spawn logic
+    spawnTimer -= speed;
+    if(spawnTimer <= 0){
+      spawnObstacle();
+      spawnTimer = Math.max(34, 78 - baseSpeed*4) + Math.random()*30;
+    }
+    pickupTimer -= speed*0.6;
+    if(pickupTimer <= 0){
+      spawnPickup();
+      pickupTimer = 160 + Math.random()*140;
+    }
+
+    // move obstacles
+    for(const o of obstacles){
+      o.y += speed * o.speedMod + speed*0.4;
+    }
+    obstacles = obstacles.filter(o=>o.y < H+100);
+
+    for(const p of pickups){
+      p.y += speed*0.85;
+      p.spin += 0.15;
+    }
+    pickups = pickups.filter(p=>p.y < H+60);
+
+    // collisions
+    for(const o of obstacles){
+      if(rectsOverlap(player, o)){
+        crash();
+        return;
+      }
+    }
+    for(let i=pickups.length-1;i>=0;i--){
+      const p = pickups[i];
+      const dx = p.x-player.x, dy = p.y-player.y;
+      if(Math.sqrt(dx*dx+dy*dy) < p.r + player.w/2 - 4){
+        score += 120;
+        baseSpeed = Math.max(2.2, baseSpeed - 0.18); // brief relief
+        burst(p.x,p.y,'#ffca28');
+        pickups.splice(i,1);
+      }
+    }
+
+    // particles (exhaust)
+    if(Math.random() < 0.6){
+      particles.push({x:player.x + (Math.random()-0.5)*14, y:player.y+34, vy: 2+Math.random()*1.5, vx:(Math.random()-0.5)*0.6, life:18, r:3+Math.random()*2, color:'rgba(255,255,255,0.5)'});
+    }
+    for(const pt of particles){
+      pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+    }
+    particles = particles.filter(pt=>pt.life>0);
+
+    if(shake>0) shake -= 1;
+
+    scoreEl.textContent = Math.floor(score);
+    speedoEl.textContent = Math.floor(speed*22);
+  }
+
+  function burst(x,y,color){
+    for(let i=0;i<14;i++){
+      const ang = Math.random()*Math.PI*2;
+      const sp = 1+Math.random()*3;
+      particles.push({x,y,vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp, life:24, r:2+Math.random()*2, color});
+    }
+  }
+
+  function crash(){
+    running = false;
+    burst(player.x, player.y, '#ff4d4d');
+    shake = 16;
+    if(Math.floor(score) > best){
+      best = Math.floor(score);
+      localStorage.setItem('outrunBest', best);
+      bestEl.textContent = best;
+    }
+    setTimeout(()=>{
+      overlay.style.display = 'flex';
+      overlay.innerHTML = `<h2>Wrecked</h2>
+        <p>Final score <b style="color:var(--neon-cyan)">${Math.floor(score)}</b> &middot; best <b style="color:var(--neon-cyan)">${best}</b></p>
+        <button id="restartBtn">Try Again</button>`;
+      document.getElementById('restartBtn').onclick = beginGame;
+    }, 260);
+  }
+
+  function drawRoad(){
+    ctx.fillStyle = '#1b1d24';
+    ctx.fillRect(0,0,W,H);
+
+    // grass shoulders with subtle gradient
+    const grassGrad = ctx.createLinearGradient(0,0,0,H);
+    grassGrad.addColorStop(0,'#173b2c');
+    grassGrad.addColorStop(1,'#0e2a1f');
+    ctx.fillStyle = grassGrad;
+    ctx.fillRect(0,0,ROAD_X,H);
+    ctx.fillRect(ROAD_X+ROAD_W,0,W-ROAD_X-ROAD_W,H);
+
+    // road
+    ctx.fillStyle = '#26282f';
+    ctx.fillRect(ROAD_X,0,ROAD_W,H);
+
+    // road edge lines
+    ctx.strokeStyle = '#f4c542';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(ROAD_X,0); ctx.lineTo(ROAD_X,H);
+    ctx.moveTo(ROAD_X+ROAD_W,0); ctx.lineTo(ROAD_X+ROAD_W,H);
+    ctx.stroke();
+
+    // lane dashes
+    ctx.strokeStyle = 'rgba(244,234,210,0.55)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([26,22]);
+    ctx.lineDashOffset = -dashOffset;
+    for(let i=1;i<LANES;i++){
+      const x = ROAD_X + i*LANE_W;
+      ctx.beginPath();
+      ctx.moveTo(x,0); ctx.lineTo(x,H);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  function drawCar(x,y,w,h,body,windowColor,glow){
+    ctx.save();
+    ctx.translate(x,y);
+    if(glow){
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 14;
+    }
+    // body
+    ctx.fillStyle = body;
+    roundRect(-w/2,-h/2,w,h,8);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    // windshield
+    ctx.fillStyle = windowColor;
+    roundRect(-w/2+6,-h/2+10,w-12,16,4);
+    ctx.fill();
+    // rear window
+    roundRect(-w/2+6,h/2-22,w-12,12,4);
+    ctx.fill();
+    // headlight/taillight accents
+    ctx.fillStyle = '#fff7d6';
+    ctx.fillRect(-w/2+3,-h/2+2,6,4);
+    ctx.fillRect(w/2-9,-h/2+2,6,4);
+    ctx.fillStyle = '#ff5050';
+    ctx.fillRect(-w/2+3,h/2-6,6,4);
+    ctx.fillRect(w/2-9,h/2-6,6,4);
+    ctx.restore();
+  }
+
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function draw(){
+    ctx.save();
+    if(shake>0){
+      ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+    }
+    drawRoad();
+
+    // pickups (fuel cans)
+    for(const p of pickups){
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(Math.sin(p.spin)*0.3);
+      ctx.fillStyle = '#ffca28';
+      roundRect(-9,-12,18,24,4);
+      ctx.fill();
+      ctx.fillStyle = '#7a4f00';
+      ctx.fillRect(-4,-16,8,5);
+      ctx.fillStyle = '#1b1d24';
+      ctx.font = 'bold 9px monospace';
+      ctx.textAlign='center';
+      ctx.fillText('F',0,4);
+      ctx.restore();
+    }
+
+    for(const o of obstacles){
+      drawCar(o.x,o.y,o.w,o.h,o.color,'#1a1f2b',null);
+    }
+
+    if(running){
+      drawCar(player.x,player.y,player.w,player.h,'#36e6e0','#10262b','#36e6e0');
+    }
+
+    for(const pt of particles){
+      ctx.globalAlpha = Math.max(pt.life/24,0);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore();
+  }
+
+  function loop(){
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function beginGame(){
+    reset();
+    overlay.style.display = 'none';
+  }
+
+  reset();
+  running = false; // stay paused until the player clicks Start
+
+  startBtn.onclick = beginGame;
+  draw();
+  loop();
+})();
+</script>
+</body>
+</html>

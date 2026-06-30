@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>Hacker Science Wallpaper</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyan: #00f5ff;
+            --green: #00ff41;
+            --purple: #bf00ff;
+            --orange: #ff6600;
+            --dark: #020810;
+            --mid: #040f1a;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            background: var(--dark);
+            font-family: 'Share Tech Mono', monospace;
+            cursor: none;
+        }
+
+        /* Deep space background */
+        .bg-layer {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 120% 80% at 50% 120%, #001a3320 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, #0d002a18 0%, transparent 50%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, #001a0814 0%, transparent 50%),
+                linear-gradient(180deg, #020810 0%, #030d18 50%, #020810 100%);
+        }
+
+        /* Star field */
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 40%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 40% 10%, rgba(0, 245, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 55% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 25%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 85% 55%, rgba(0, 245, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 92% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 15% 85%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 60% 90%, rgba(191, 0, 255, 0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 35% 60%, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+        }
+
+        /* Grid overlay */
+        .grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+        }
+
+        /* Perspective grid at bottom */
+        .perspective-grid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 400px;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.08) 1px, transparent 1px);
+            background-size: 80px 40px;
+            transform: perspective(400px) rotateX(60deg);
+            transform-origin: bottom center;
+            mask-image: linear-gradient(to top, rgba(0, 245, 255, 0.3) 0%, transparent 100%);
+        }
+
+        /* DNA Helix - Left Side */
+        .dna-container {
+            position: absolute;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            height: 700px;
+        }
+
+        .dna-strand {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dna-node {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px currentColor, 0 0 20px currentColor;
+            animation: dnaPulse 3s ease-in-out infinite;
+        }
+
+        .dna-node.strand-a {
+            color: var(--cyan);
+            background: var(--cyan);
+        }
+
+        .dna-node.strand-b {
+            color: var(--purple);
+            background: var(--purple);
+        }
+
+        .dna-bridge {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.4;
+            animation: bridgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dnaPulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.4);
+            }
+        }
+
+        @keyframes bridgePulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Atom - Right Side */
+        .atom-container {
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 280px;
+            height: 280px;
+        }
+
+        .atom-nucleus {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, #fff 0%, var(--cyan) 50%, transparent 100%);
+            box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan), 0 0 80px rgba(0, 245, 255, 0.3);
+            animation: nucleusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes nucleusPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan), 0 0 80px rgba(0, 245, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px var(--cyan), 0 0 60px var(--cyan), 0 0 120px rgba(0, 245, 255, 0.5);
+            }
+        }
+
+        .orbit {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 245, 255, 0.25);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-1 {
+            width: 140px;
+            height: 60px;
+            animation: spin1 4s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 120px;
+            height: 200px;
+            animation: spin2 6s linear infinite;
+        }
+
+        .orbit-3 {
+            width: 240px;
+            height: 100px;
+            animation: spin3 8s linear infinite;
+        }
+
+        .electron {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan);
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .electron-2 {
+            background: var(--purple);
+            box-shadow: 0 0 10px var(--purple), 0 0 20px var(--purple);
+        }
+
+        .electron-3 {
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+        }
+
+        @keyframes spin1 {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes spin2 {
+            from {
+                transform: translate(-50%, -50%) rotate(60deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(420deg);
+            }
+        }
+
+        @keyframes spin3 {
+            from {
+                transform: translate(-50%, -50%) rotate(120deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(480deg);
+            }
+        }
+
+        /* Central Title */
+        .center-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 900px;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 88px;
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00f5ff 0%, #ffffff 40%, #00ff41 70%, #00f5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(0, 245, 255, 0.8));
+            animation: titleGlow 4s ease-in-out infinite;
+            line-height: 1;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 30px rgba(0, 245, 255, 0.8));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 60px rgba(0, 245, 255, 1)) drop-shadow(0 0 100px rgba(0, 255, 65, 0.4));
+            }
+        }
+
+        .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 300;
+            font-size: 18px;
+            letter-spacing: 12px;
+            color: rgba(0, 245, 255, 0.6);
+            text-transform: uppercase;
+            margin-top: 10px;
+            animation: subtitleFade 3s ease-in-out infinite;
+        }
+
+        @keyframes subtitleFade {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .divider {
+            width: 500px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--green), transparent);
+            margin: 20px auto;
+            animation: dividerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dividerPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                width: 400px;
+            }
+
+            50% {
+                opacity: 1;
+                width: 600px;
+            }
+        }
+
+        /* Binary rain columns */
+        .binary-col {
+            position: absolute;
+            top: 0;
+            font-size: 13px;
+            color: var(--green);
+            writing-mode: horizontal-tb;
+            animation: binaryFall linear infinite;
+            opacity: 0;
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.4;
+            text-shadow: 0 0 8px var(--green);
+        }
+
+        @keyframes binaryFall {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(1200px);
+                opacity: 0;
+            }
+        }
+
+        /* Code terminal panels */
+        .terminal {
+            position: absolute;
+            background: rgba(0, 8, 16, 0.85);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 11px;
+            color: rgba(0, 245, 255, 0.7);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.05), inset 0 0 30px rgba(0, 245, 255, 0.02);
+        }
+
+        .terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 26px;
+            background: rgba(0, 245, 255, 0.06);
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+        }
+
+        .term-dots {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .term-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .term-dot-r {
+            background: #ff5f57;
+            box-shadow: 0 0 6px #ff5f57;
+        }
+
+        .term-dot-y {
+            background: #febc2e;
+            box-shadow: 0 0 6px #febc2e;
+        }
+
+        .term-dot-g {
+            background: #28c840;
+            box-shadow: 0 0 6px #28c840;
+        }
+
+        .term-code {
+            margin-top: 18px;
+            line-height: 1.8;
+            font-size: 10.5px;
+        }
+
+        .c-green {
+            color: var(--green);
+        }
+
+        .c-cyan {
+            color: var(--cyan);
+        }
+
+        .c-orange {
+            color: var(--orange);
+        }
+
+        .c-purple {
+            color: #cc88ff;
+        }
+
+        .c-dim {
+            color: rgba(0, 245, 255, 0.3);
+        }
+
+        .c-white {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .c-red {
+            color: #ff4466;
+        }
+
+        /* Status panel - top right */
+        .status-panel {
+            top: 30px;
+            right: 30px;
+            width: 230px;
+        }
+
+        /* Code panel - bottom left */
+        .code-panel {
+            bottom: 40px;
+            left: 220px;
+            width: 310px;
+        }
+
+        /* Data panel - bottom right */
+        .data-panel {
+            bottom: 40px;
+            right: 220px;
+            width: 290px;
+        }
+
+        /* Encryption panel - top left */
+        .enc-panel {
+            top: 30px;
+            left: 220px;
+            width: 270px;
+        }
+
+        /* Hexagon grid pattern */
+        .hex-grid {
+            position: absolute;
+            opacity: 0.08;
+            font-size: 20px;
+            color: var(--cyan);
+            line-height: 1.2;
+            letter-spacing: 4px;
+            pointer-events: none;
+        }
+
+        .hex-tl {
+            top: 140px;
+            left: 20px;
+        }
+
+        .hex-br {
+            bottom: 140px;
+            right: 20px;
+        }
+
+        /* Scanning line */
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.4), rgba(0, 255, 65, 0.6), rgba(0, 245, 255, 0.4), transparent);
+            animation: scanLine 8s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        @keyframes scanLine {
+            0% {
+                top: -10px;
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 0.8;
+            }
+
+            95% {
+                opacity: 0.8;
+            }
+
+            100% {
+                top: 1100px;
+                opacity: 0;
+            }
+        }
+
+        /* Corner decorations */
+        .corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-color: rgba(0, 245, 255, 0.4);
+            border-style: solid;
+        }
+
+        .corner-tl {
+            top: 20px;
+            left: 20px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .corner-tr {
+            top: 20px;
+            right: 20px;
+            border-width: 2px 2px 0 0;
+        }
+
+        .corner-bl {
+            bottom: 20px;
+            left: 20px;
+            border-width: 0 0 2px 2px;
+        }
+
+        .corner-br {
+            bottom: 20px;
+            right: 20px;
+            border-width: 0 2px 2px 0;
+        }
+
+        /* Glitch effect on title */
+        .glitch {
+            animation: titleGlow 4s ease-in-out infinite, glitch 10s ease-in-out infinite;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            94%,
+            100% {
+                transform: translate(0, 0) skew(0deg);
+            }
+
+            95% {
+                transform: translate(-3px, 1px) skew(-1deg);
+                filter: drop-shadow(3px 0 #ff0088) drop-shadow(-3px 0 var(--cyan));
+            }
+
+            96% {
+                transform: translate(3px, -1px) skew(1deg);
+            }
+
+            97% {
+                transform: translate(0, 0) skew(0deg);
+            }
+        }
+
+        /* Circular radar */
+        .radar {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 245, 255, 0.06);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .radar::before {
+            content: '';
+            position: absolute;
+            inset: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 245, 255, 0.04);
+        }
+
+        .radar::after {
+            content: '';
+            position: absolute;
+            inset: 70px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 245, 255, 0.03);
+        }
+
+        /* Floating formula */
+        .formula {
+            position: absolute;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            color: rgba(0, 245, 255, 0.25);
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+            animation: floatFormula 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatFormula {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+                opacity: 0.25;
+            }
+
+            50% {
+                transform: translateY(-10px);
+                opacity: 0.4;
+            }
+        }
+
+        /* Bottom status bar */
+        .status-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 28px;
+            background: rgba(0, 245, 255, 0.04);
+            border-top: 1px solid rgba(0, 245, 255, 0.12);
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            gap: 40px;
+            font-size: 10px;
+            color: rgba(0, 245, 255, 0.4);
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: statusBlink 1.5s ease-in-out infinite;
+        }
+
+        .status-dot.green {
+            background: var(--green);
+            box-shadow: 0 0 6px var(--green);
+        }
+
+        .status-dot.cyan {
+            background: var(--cyan);
+            box-shadow: 0 0 6px var(--cyan);
+        }
+
+        .status-dot.orange {
+            background: var(--orange);
+            box-shadow: 0 0 6px var(--orange);
+        }
+
+        @keyframes statusBlink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            height: 3px;
+            background: rgba(0, 245, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            max-width: 200px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--green));
+            animation: progressFill 4s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--cyan);
+        }
+
+        @keyframes progressFill {
+            0% {
+                width: 20%;
+            }
+
+            50% {
+                width: 85%;
+            }
+
+            100% {
+                width: 20%;
+            }
+        }
+
+        /* Particle dots scattered */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: particleFloat ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.5);
+                opacity: 0.8;
+            }
+        }
+
+        /* Circuit lines */
+        .circuit-svg {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background layers -->
+    <div class="bg-layer"></div>
+    <div class="stars"></div>
+    <div class="grid"></div>
+    <div class="perspective-grid"></div>
+
+    <!-- Corner decorations -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <!-- Radar circles behind center -->
+    <div class="radar"></div>
+
+    <!-- Scanning line -->
+    <div class="scan-line"></div>
+
+    <!-- Binary rain -->
+    <div id="binary-container"></div>
+
+    <!-- Hex pattern backgrounds -->
+    <div class="hex-grid hex-tl">⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡</div>
+    <div class="hex-grid hex-br">⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡<br>⬡⬡⬡⬡⬡</div>
+
+    <!-- Floating formulas -->
+    <div class="formula" style="top:12%;left:28%;animation-delay:0s">E = mc²</div>
+    <div class="formula" style="top:18%;right:30%;animation-delay:1s">∇ × B = μ₀J + μ₀ε₀∂E/∂t</div>
+    <div class="formula" style="top:75%;left:35%;animation-delay:2s">ΔxΔp ≥ ℏ/2</div>
+    <div class="formula" style="top:82%;right:33%;animation-delay:0.5s">iℏ∂ψ/∂t = Ĥψ</div>
+    <div class="formula" style="top:30%;left:15%;animation-delay:1.5s">F = G(m₁m₂)/r²</div>
+    <div class="formula" style="top:65%;right:15%;animation-delay:2.5s">S = k ln Ω</div>
+    <div class="formula" style="top:40%;right:14%;animation-delay:3s">λ = h/p</div>
+    <div class="formula" style="top:55%;left:13%;animation-delay:1.2s">∮E·dA = Q/ε₀</div>
+
+    <!-- Circuit SVG left -->
+    <svg class="circuit-svg" style="left:0;top:0;width:200px;height:400px" viewBox="0 0 200 400">
+        <path d="M20,50 L80,50 L80,120 L160,120" stroke="#00f5ff" stroke-width="1.5" fill="none" />
+        <path d="M20,150 L60,150 L60,200 L140,200" stroke="#00f5ff" stroke-width="1.5" fill="none" />
+        <path d="M20,280 L70,280 L70,320 L180,320" stroke="#00f5ff" stroke-width="1.5" fill="none" />
+        <circle cx="80" cy="50" r="3" fill="#00f5ff" opacity="0.6" />
+        <circle cx="160" cy="120" r="3" fill="#00f5ff" opacity="0.6" />
+        <circle cx="60" cy="200" r="3" fill="#00f5ff" opacity="0.6" />
+        <circle cx="70" cy="320" r="3" fill="#00f5ff" opacity="0.6" />
+        <rect x="90" y="115" width="20" height="10" stroke="#00f5ff" stroke-width="1" fill="none" opacity="0.5" />
+        <rect x="150" y="195" width="14" height="10" stroke="#00f5ff" stroke-width="1" fill="none" opacity="0.5" />
+    </svg>
+
+    <!-- Circuit SVG right -->
+    <svg class="circuit-svg" style="right:0;bottom:100px;width:200px;height:400px" viewBox="0 0 200 400">
+        <path d="M180,50 L120,50 L120,120 L40,120" stroke="#00ff41" stroke-width="1.5" fill="none" />
+        <path d="M180,200 L130,200 L130,260 L50,260" stroke="#00ff41" stroke-width="1.5" fill="none" />
+        <path d="M180,330 L100,330 L100,370 L30,370" stroke="#00ff41" stroke-width="1.5" fill="none" />
+        <circle cx="120" cy="50" r="3" fill="#00ff41" opacity="0.6" />
+        <circle cx="40" cy="120" r="3" fill="#00ff41" opacity="0.6" />
+        <circle cx="130" cy="260" r="3" fill="#00ff41" opacity="0.6" />
+        <rect x="80" y="325" width="20" height="10" stroke="#00ff41" stroke-width="1" fill="none" opacity="0.5" />
+    </svg>
+
+    <!-- DNA Helix -->
+    <div class="dna-container" id="dna"></div>
+
+    <!-- Atom -->
+    <div class="atom-container">
+        <div class="atom-nucleus"></div>
+        <div class="orbit orbit-1">
+            <div class="electron"></div>
+        </div>
+        <div class="orbit orbit-2">
+            <div class="electron electron-2"></div>
+        </div>
+        <div class="orbit orbit-3">
+            <div class="electron electron-3"></div>
+        </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="center-content">
+        <div class="main-title glitch">CYPHER<br>NEXUS</div>
+        <div class="subtitle">[ Neural // Quantum // Encrypted // Science ]</div>
+        <div class="divider"></div>
+        <div
+            style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(0,245,255,0.3);letter-spacing:4px;">
+            ROOT@QUANTUM-CORE:~# SYSTEM INITIALIZED ▊
+        </div>
+    </div>
+
+    <!-- Terminal panels -->
+    <!-- Top Left -->
+    <div class="terminal enc-panel">
+        <div class="term-dots">
+            <div class="term-dot term-dot-r"></div>
+            <div class="term-dot term-dot-y"></div>
+            <div class="term-dot term-dot-g"></div>
+        </div>
+        <div class="term-code">
+            <span class="c-dim">// QUANTUM ENCRYPTION v4.2</span><br>
+            <span class="c-green">encrypt</span><span class="c-white">(</span><span class="c-orange">data</span><span
+                class="c-white">,</span> <span class="c-purple">AES-256-GCM</span><span class="c-white">)</span><br>
+            <span class="c-dim">key:</span> <span class="c-cyan">0xF4A2C891BE3D7...</span><br>
+            <span class="c-dim">iv :</span> <span class="c-cyan">0x9B7F2A4E1C8D...</span><br>
+            <span class="c-green">STATUS:</span> <span class="c-white">██████████ </span><span
+                class="c-green">SECURE</span>
+        </div>
+    </div>
+
+    <!-- Top Right -->
+    <div class="terminal status-panel">
+        <div class="term-dots">
+            <div class="term-dot term-dot-r"></div>
+            <div class="term-dot term-dot-y"></div>
+            <div class="term-dot term-dot-g"></div>
+        </div>
+        <div class="term-code">
+            <span class="c-green">◉</span> <span class="c-dim">FIREWALL:</span> <span class="c-green">ACTIVE</span><br>
+            <span class="c-cyan">◉</span> <span class="c-dim">PROXY:</span> <span class="c-cyan">TOR LAYER 7</span><br>
+            <span class="c-orange">◉</span> <span class="c-dim">TRACING:</span> <span
+                class="c-orange">DEFLECTED</span><br>
+            <span class="c-green">◉</span> <span class="c-dim">STATUS:</span> <span class="c-green">GHOST
+                MODE</span><br>
+            <span class="c-dim">PING:</span> <span class="c-white">2ms</span> <span class="c-dim">| NODES:</span> <span
+                class="c-white">47</span>
+        </div>
+    </div>
+
+    <!-- Bottom Left -->
+    <div class="terminal code-panel">
+        <div class="term-dots">
+            <div class="term-dot term-dot-r"></div>
+            <div class="term-dot term-dot-y"></div>
+            <div class="term-dot term-dot-g"></div>
+        </div>
+        <div class="term-code">
+            <span class="c-purple">def</span> <span class="c-cyan">quantum_algo</span><span class="c-white">(self,
+                n):</span><br>
+            <span class="c-dim"> # Grover's search algorithm</span><br>
+            <span class="c-white"> </span><span class="c-green">qc</span> <span class="c-white">=
+                QuantumCircuit(n)</span><br>
+            <span class="c-white"> </span><span class="c-green">qc</span><span class="c-white">.h(</span><span
+                class="c-orange">range</span><span class="c-white">(n))</span><br>
+            <span class="c-white"> </span><span class="c-purple">for</span><span class="c-white"> i </span><span
+                class="c-purple">in</span><span class="c-white"> iterations:</span><br>
+            <span class="c-white"> </span><span class="c-green">oracle</span><span class="c-white">(qc) </span><span
+                class="c-dim"># O(√N)</span>
+        </div>
+    </div>
+
+    <!-- Bottom Right -->
+    <div class="terminal data-panel">
+        <div class="term-dots">
+            <div class="term-dot term-dot-r"></div>
+            <div class="term-dot term-dot-y"></div>
+            <div class="term-dot term-dot-g"></div>
+        </div>
+        <div class="term-code">
+            <span class="c-dim">NEURAL_NET /</span> <span class="c-cyan">training</span><br>
+            <span class="c-dim">layers :</span> <span class="c-white">[512, 256, 128, 64]</span><br>
+            <span class="c-dim">accuracy :</span> <span class="c-green">99.7%</span> <span class="c-dim">↑</span><br>
+            <span class="c-dim">loss :</span> <span class="c-red">0.003</span><br>
+            <span class="c-dim">epoch :</span> <span class="c-white">847/1000</span>
+        </div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particle"
+        style="left:300px;top:200px;width:4px;height:4px;background:#00f5ff;box-shadow:0 0 8px #00f5ff;animation-duration:4s;animation-delay:0s">
+    </div>
+    <div class="particle"
+        style="left:1600px;top:150px;width:3px;height:3px;background:#00ff41;box-shadow:0 0 8px #00ff41;animation-duration:5s;animation-delay:1s">
+    </div>
+    <div class="particle"
+        style="left:900px;top:100px;width:5px;height:5px;background:#bf00ff;box-shadow:0 0 10px #bf00ff;animation-duration:3s;animation-delay:0.5s">
+    </div>
+    <div class="particle"
+        style="left:1400px;top:800px;width:4px;height:4px;background:#00f5ff;box-shadow:0 0 8px #00f5ff;animation-duration:6s;animation-delay:2s">
+    </div>
+    <div class="particle"
+        style="left:500px;top:750px;width:3px;height:3px;background:#00ff41;box-shadow:0 0 8px #00ff41;animation-duration:4.5s;animation-delay:1.5s">
+    </div>
+    <div class="particle"
+        style="left:1700px;top:500px;width:6px;height:6px;background:#ff6600;box-shadow:0 0 12px #ff6600;animation-duration:7s;animation-delay:0.8s">
+    </div>
+    <div class="particle"
+        style="left:200px;top:500px;width:4px;height:4px;background:#00f5ff;box-shadow:0 0 8px #00f5ff;animation-duration:5.5s;animation-delay:3s">
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar">
+        <span><span class="status-dot green"></span>SYSTEM ONLINE</span>
+        <span><span class="status-dot cyan"></span>ENCRYPTION: AES-256</span>
+        <span><span class="status-dot green"></span>QUANTUM CORE: ACTIVE</span>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <span><span class="status-dot orange"></span>NEURAL NET TRAINING</span>
+        <span><span class="status-dot cyan"></span>NODES: 2048</span>
+        <span><span class="status-dot green"></span>UPTIME: 99.97%</span>
+        <span style="margin-left:auto;color:rgba(0,245,255,0.25)">CYPHER NEXUS // CLASSIFIED // LEVEL 5 CLEARANCE</span>
+    </div>
+
+    <script>
+        // DNA Helix generation
+        const dna = document.getElementById('dna');
+        const nodeCount = 28;
+        for (let i = 0; i < nodeCount; i++) {
+            const t = (i / nodeCount) * Math.PI * 3.5;
+            const progress = i / nodeCount;
+            const yPos = progress * 680 + 10;
+            const xA = Math.sin(t) * 45 + 55;
+            const xB = Math.sin(t + Math.PI) * 45 + 55;
+
+            const nodeA = document.createElement('div');
+            nodeA.className = 'dna-node strand-a';
+            nodeA.style.cssText = `top:${yPos}px;left:${xA}px;animation-delay:${i * 0.1}s`;
+
+            const nodeB = document.createElement('div');
+            nodeB.className = 'dna-node strand-b';
+            nodeB.style.cssText = `top:${yPos}px;left:${xB}px;animation-delay:${i * 0.1 + 0.15}s`;
+
+            const bridge = document.createElement('div');
+            const bridgeW = Math.abs(xA - xB);
+            bridge.className = 'dna-bridge';
+            bridge.style.cssText = `top:${yPos + 3}px;left:${Math.min(xA, xB)}px;width:${bridgeW}px;transform:none;animation-delay:${i * 0.08}s`;
+
+            dna.appendChild(bridge);
+            dna.appendChild(nodeA);
+            dna.appendChild(nodeB);
+        }
+
+        // Binary rain
+        const binaryContainer = document.getElementById('binary-container');
+        const chars = '01アイウエオカキクケコ∑∫∂∇αβγδεζπρσ';
+        for (let i = 0; i < 28; i++) {
+            const col = document.createElement('div');
+            col.className = 'binary-col';
+            const x = Math.random() * 1900;
+            const delay = Math.random() * 8;
+            const duration = 6 + Math.random() * 8;
+            const fontSize = 10 + Math.random() * 4;
+            const opacity = 0.15 + Math.random() * 0.3;
+            let content = '';
+            const len = 15 + Math.floor(Math.random() * 20);
+            for (let j = 0; j < len; j++) {
+                content += chars[Math.floor(Math.random() * chars.length)] + '<br>';
+            }
+            col.innerHTML = content;
+            col.style.cssText = `left:${x}px;animation-duration:${duration}s;animation-delay:${delay}s;font-size:${fontSize}px;opacity:0;max-opacity:${opacity}`;
+            // Alternate colors
+            if (Math.random() > 0.7) col.style.color = '#00f5ff';
+            binaryContainer.appendChild(col);
+        }
+    </script>
+
+</body>
+
+</html>
